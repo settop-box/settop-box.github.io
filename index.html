@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iptv-org Channels</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f6f8fa; color: #1f2328; }
+    header { background: #fff; border-bottom: 1px solid #d0d7de; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    .brand { font-family: monospace; font-size: 19px; font-weight: 700; cursor: pointer; }
+    .container { max-width: 540px; margin: 16px auto; padding: 0 12px; }
+    .search-box { width: 100%; padding: 12px; border: 1px solid #d0d7de; border-radius: 8px; font-size: 16px; margin-bottom: 14px; }
+    .card { background: #fff; border: 1px solid #d0d7de; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+    .ch-item { padding: 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .ch-item:hover { background: #f0f4f8; }
+    .logo-wrapper { background: #efefef; border-radius: 8px; padding: 25px; text-align: center; margin: 15px 0; }
+    .logo-wrapper img { max-width: 200px; max-height: 100px; object-fit: contain; }
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table td { padding: 8px 2px; vertical-align: top; font-size: 14px; border-top: 1px solid #f0f2f4; }
+    .label { color: #656d76; width: 38%; }
+    .value { width: 62%; word-break: break-word; }
+    .feed-item { border: 1px solid #d0d7de; border-radius: 8px; margin-top: 10px; overflow: hidden; }
+    .feed-head { padding: 12px; background: #fff; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
+    .feed-body { padding: 10px; border-top: 1px solid #eee; display: none; }
+    .feed-item.open .feed-body { display: block; }
+    .back-btn { background: #1f2328; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; margin-bottom: 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand" onclick="showList()">📺 iptv-org</div>
+  <span id="status" style="font-size:12px; color:#656d76;">Loading...</span>
+</header>
+
+<div class="container" id="app"></div>
+
+<script>
+  const API = "https://github.io";
+  let DB = { channels: [], feeds: [], logos: [], streams: [] };
+
+  async function init() {
+    const [c, f, l, s] = await Promise.all([
+      fetch(`${API}/channels.json`).then(r => r.json()),
+      fetch(`${API}/feeds.json`).then(r => r.json()),
+      fetch(`${API}/logos.json`).then(r => r.json()),
+      fetch(`${API}/streams.json`).then(r => r.json())
+    ]);
+    DB = { channels: c, feeds: f, logos: l, streams: s };
+    document.getElementById("status").innerText = `${c.length} Channels`;
+    
+    // अगर URL में ?id=AndTV.in है तो सीधा वही खोलें
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("id")) showChannel(params.get("id"));
+    else showList();
+  }
+
+  function showList(query = "AndTV") {
+    const filtered = DB.channels.filter(c => 
+      c.name.toLowerCase().includes(query.toLowerCase()) || 
+      c.id.toLowerCase().includes(query.toLowerCase())
+    ).slice(0, 30);
+
+    document.getElementById("app").innerHTML = `
+      <input class="search-box" type="text" placeholder="Search channel (e.g. AndTV, Sony, Zee)..." value="${query}" oninput="showList(this.value)">
+      <div class="card" style="padding:0;">
+        ${filtered.map(c => `
+          <div class="ch-item" onclick="showChannel('${c.id}')">
+            <div><strong>${c.name}</strong><br><small style="color:#656d76">${c.id}</small></div>
+            <span>›</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function showChannel(id) {
+    const ch = DB.channels.find(c => c.id === id);
+    if (!ch) return showList();
+    const chFeeds = DB.feeds.filter(f => f.channel === id);
+    const chLogos = DB.logos.filter(l => l.channel === id);
+    const chStreams = DB.streams.filter(s => s.channel === id);
+
+    document.getElementById("app").innerHTML = `
+      <button class="back-btn" onclick="showList('')">← All Channels</button>
+      <div class="card">
+        <h2>${ch.name}</h2>
+        ${chLogos[0] ? `<div class="logo-wrapper"><img src="${chLogos[0].url}"></div>` : ""}
+        <table class="info-table">
+          <tr><td class="label">id</td><td class="value">${ch.id}</td></tr>
+          <tr><td class="label">name</td><td class="value">${ch.name}</td></tr>
+          <tr><td class="label">network</td><td class="value">${ch.network || "-"}</td></tr>
+          <tr><td class="label">owners</td><td class="value">${(ch.owners || []).join(", ") || "-"}</td></tr>
+          <tr><td class="label">country</td><td class="value">${ch.country}</td></tr>
+          <tr><td class="label">categories</td><td class="value">${(ch.categories || []).join(", ") || "-"}</td></tr>
+          <tr><td class="label">launched</td><td class="value">${ch.launched || "-"}</td></tr>
+          <tr><td class="label">website</td><td class="value">${ch.website ? `<a href="${ch.website}" target="_blank">${ch.website}</a>` : "-"}</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Feeds (${chFeeds.length})</h3>
+        ${chFeeds.map((f, i) => `
+          <div class="feed-item ${i === 0 ? 'open' : ''}">
+            <div class="feed-head" onclick="this.parentElement.classList.toggle('open')">
+              <span>⌄ ${f.name}</span><span>${f.format || ""}</span>
+            </div>
+            <div class="feed-body">
+              <table class="info-table">
+                <tr><td class="label">id</td><td class="value">${f.id}</td></tr>
+                <tr><td class="label">is_main</td><td class="value">${f.is_main}</td></tr>
+                <tr><td class="label">broadcast_area</td><td class="value">${(f.broadcast_area || []).join(", ")}</td></tr>
+                <tr><td class="label">timezones</td><td class="value">${(f.timezones || []).join(", ")}</td></tr>
+                <tr><td class="label">languages</td><td class="value">${(f.languages || []).join(", ")}</td></tr>
+              </table>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="card">
+        <h3>Logos (${chLogos.length}) & Streams (${chStreams.length})</h3>
+        <table class="info-table">
+          ${chLogos.map(l => `<tr><td class="label">Logo (${l.width}x${l.height})</td><td class="value"><a href="${l.url}" target="_blank">Open PNG/SVG</a></td></tr>`).join("")}
+          ${chStreams.map(s => `<tr><td class="label">Stream (${s.quality || 'Live'})</td><td class="value"><a href="${s.url}" target="_blank">${s.url}</a></td></tr>`).join("")}
+        </table>
+      </div>
+    `;
+  }
+
+  init();
+</script>
+</body>
+</html>
