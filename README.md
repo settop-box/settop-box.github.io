@@ -38,7 +38,7 @@ Links to other playlists can be found in the [PLAYLISTS.md](PLAYLISTS.md) file.
 
 ## Database
 
-All channel data is taken from the [iptv-org/database](https://github.com/iptv-org/database) repository. If you find any errors please open a new [issue](https://github.com/iptv-org/database/issues) there.
+All channel data is taken from the [iptv-org/database](https://github.com/settop-box/database) repository. If you find any errors please open a new [issue](https://github.com/iptv-org/database/issues) there.
 
 ## API
 
