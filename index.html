@@ -1,381 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>settop-box</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #1e293b;
-      --muted: #64748b;
-      --logo-bg: #f1f5f9;
-    }
-    body.dark {
-      --bg: #161b22;
-      --card: #1d242f;
-      --border: #30363d;
-      --text: #f0f6fc;
-      --muted: #8b949e;
-      --logo-bg: #262f3d;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    /* Header */
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .nav-icons {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      color: var(--muted);
-    }
-    .nav-icons svg { cursor: pointer; }
-    .container {
-      max-width: 560px;
-      margin: 16px auto;
-      padding: 0 14px;
-    }
-    /* Search Box */
-    .search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-    }
-    .search-wrap input {
-      width: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 16px;
-      margin: 0 10px;
-    }
-    .clear-btn {
-      background: var(--muted);
-      color: var(--card);
-      border: none;
-      border-radius: 50%;
-      width: 18px;
-      height: 18px;
-      font-size: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .stats-bar {
-      display: flex;
-      justify-content: space-between;
-      font-family: monospace;
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-    /* Country Accordion */
-    .country-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
-    .country-header {
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      font-size: 17px;
-    }
-    .country-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .flag { font-size: 20px; }
-    .country-channels {
-      border-top: 1px solid var(--border);
-      display: none;
-    }
-    .country-card.open .country-channels { display: block; }
-    .country-card.open .arrow { transform: rotate(180deg); }
-    .ch-row {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-    .ch-row:last-child { border-bottom: none; }
-    .ch-row:hover { background: var(--logo-bg); }
-    /* Channel Detail Card */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .logo-box {
-      background: var(--logo-bg);
-      border-radius: 8px;
-      padding: 25px;
-      text-align: center;
-      margin: 15px 0;
-    }
-    .logo-box img { max-width: 200px; max-height: 100px; object-fit: contain; }
-    table { width: 100%; border-collapse: collapse; }
-    td { padding: 8px 2px; vertical-align: top; font-size: 14px; border-top: 1px solid var(--border); }
-    tr:first-child td { border-top: none; }
-    .lbl { color: var(--muted); width: 38%; }
-    .val { width: 62%; word-break: break-word; }
-    a { color: inherit; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>settop-box</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;--logo-bg:#f1f5f9}
+body.dark{--bg:#161b22;--card:#1d242f;--border:#30363d;--text:#f0f6fc;--muted:#8b949e;--logo-bg:#262f3d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.brand{font-family:monospace;font-size:20px;font-weight:700;cursor:pointer}
+.container{max-width:560px;margin:16px auto;padding:0 14px}
+.search-wrap{display:flex;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.search-wrap input{width:100%;border:none;outline:none;background:transparent;color:var(--text);font-size:16px}
+.stats-bar{display:flex;justify-content:space-between;font-family:monospace;font-size:14px;color:var(--muted);margin-bottom:16px}
+.country-card{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden}
+.country-header{padding:14px 16px;display:flex;justify-content:space-between;cursor:pointer;font-size:17px}
+.country-channels{border-top:1px solid var(--border);display:none}
+.country-card.open .country-channels{display:block}
+.ch-row{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px}
+.logo-box{background:var(--logo-bg);border-radius:8px;padding:25px;text-align:center;margin:15px 0}
+.logo-box img{max-width:200px;max-height:100px;object-fit:contain}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 2px;vertical-align:top;font-size:14px;border-top:1px solid var(--border)}
+.lbl{color:var(--muted);width:38%}.val{width:62%;word-break:break-word}
+a{color:inherit}
+</style>
 </head>
 <body>
-
 <header>
-  <div class="brand" onclick="goHome()">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 7h10v10H7z"/><path d="M11 11h2v2h-2z"/></svg>
-    <span>settop-box</span>
-  </div>
-  <div class="nav-icons">
-    <!-- Playlist Icon -->
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h14M3 12h14M3 18h10M19 15v6M16 18h6"/></svg>
-    <!-- Theme Toggle -->
-    <svg onclick="document.body.classList.toggle('dark')" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    <!-- GitHub Icon -->
-    <a href="https://github.com" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
-  </div>
+<div class="brand" onclick="goHome()">▣ settop-box</div>
+<div onclick="document.body.classList.toggle('dark')" style="cursor:pointer">🌙</div>
 </header>
-
-<div class="container" id="app">
-  <div style="text-align:center; padding:40px; color:var(--muted);">Loading channels...</div>
-</div>
-
+<div class="container" id="app">Loading channels...</div>
 <script>
-  // आपका अपना settop-box API लिंक
-  const MY_API = "https://" + "https://githubusercontent.com/settop-box/database/api";
-  // देशों के नाम और झंडों के लिए
-  const IPTV_API = "https://" + "https://settop-box.github.io/database/api";
-
-  let DB = { channels: [], feeds: [], logos: [], countries: {} };
-  let searchQuery = "is_closed:false";
-
-  function codeToFlag(code) {
-    if (!code || code.length !== 2) return "🏳️";
-    return code.toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt()));
-  }
-
-  async function init() {
-    try {
-      const [c, f, l, countriesList] = await Promise.all([
-        fetch(`${MY_API}/channels.json`).then(r => r.json()),
-        fetch(`${MY_API}/feeds.json`).then(r => r.json()).catch(() => []),
-        fetch(`${MY_API}/logos.json`).then(r => r.json()).catch(() => []),
-        fetch(`${IPTV_API}/countries.json`).then(r => r.json()).catch(() => [])
-      ]);
-
-      countriesList.forEach(item => { DB.countries[item.code] = item.name; });
-      DB.channels = c;
-      DB.feeds = f;
-      DB.logos = l;
-
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("id")) showChannel(params.get("id"));
-      else renderHome();
-    } catch (e) {
-      document.getElementById("app").innerHTML = `<div class="card">Error loading API data.</div>`;
-    }
-  }
-
-  function goHome() {
-    history.pushState({}, "", window.location.pathname);
-    renderHome();
-  }
-
-  function filterChannels(q) {
-    const query = q.trim().toLowerCase();
-    return DB.channels.filter(ch => {
-      if (!query || query === "is_closed:false") return !ch.closed;
-      if (query.startsWith("country:")) {
-        const code = query.split(":")[1];
-        return (ch.country || "").toLowerCase() === code;
-      }
-      return (ch.name || "").toLowerCase().includes(query) || (ch.id || "").toLowerCase().includes(query);
-    });
-  }
-
-  function renderHome() {
-    const matched = filterChannels(searchQuery);
-    
-    // देशों के हिसाब से ग्रुप बनाएं
-    const grouped = {};
-    matched.forEach(ch => {
-      const code = ch.country || "INT";
-      if (!grouped[code]) grouped[code] = [];
-      grouped[code].push(ch);
-    });
-
-    const sortedCodes = Object.keys(grouped).sort((a, b) => {
-      const nameA = DB.countries[a] || a;
-      const nameB = DB.countries[b] || b;
-      return nameA.localeCompare(nameB);
-    });
-
-    document.getElementById("app").innerHTML = `
-      <div class="search-wrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="searchInput" value="${searchQuery}" oninput="onSearch(this.value)" placeholder="Search channels...">
-        ${searchQuery ? `<button class="clear-btn" onclick="onSearch('')">✕</button>` : ""}
-      </div>
-
-      <div class="stats-bar">
-        <span>Found ${matched.length.toLocaleString()} channel(s)</span>
-        <span>Search syntax</span>
-      </div>
-
-      <div id="countryList">
-        ${sortedCodes.map(code => {
-          const cName = DB.countries[code] || code;
-          const list = grouped[code];
-          const isOpen = sortedCodes.length === 1 ? "open" : "";
-          return `
-            <div class="country-card ${isOpen}">
-              <div class="country-header" onclick="this.parentElement.classList.toggle('open')">
-                <div class="country-left">
-                  <span class="flag">${codeToFlag(code)}</span>
-                  <span>${cName}</span>
-                </div>
-                <span class="arrow" style="color:var(--muted);">⌄</span>
-              </div>
-              <div class="country-channels">
-                ${list.map(ch => `
-                  <div class="ch-row" onclick="openChannel('${ch.id}')">
-                    <div>
-                      <strong>${ch.name}</strong>
-                      <div style="font-size:12px; color:var(--muted);">${ch.id}</div>
-                    </div>
-                    <span style="color:var(--muted);">›</span>
-                  </div>
-                `).join("")}
-              </div>
-          `;
-        }).join("")}
-      </div>
-    `;
-  }
-
-  function onSearch(val) {
-    searchQuery = val;
-    renderHome();
-    const inp = document.getElementById("searchInput");
-    if (inp) {
-      inp.focus();
-      inp.setSelectionRange(val.length, val.length);
-    }
-  }
-
-  function openChannel(id) {
-    history.pushState({}, "", `?id=${id}`);
-    showChannel(id);
-  }
-
-  function showChannel(id) {
-    const ch = DB.channels.find(c => c.id === id);
-    if (!ch) return renderHome();
-    const chFeeds = DB.feeds.filter(f => f.channel === id);
-    const chLogos = DB.logos.filter(l => l.channel === id);
-
-    document.getElementById("app").innerHTML = `
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h2>${ch.name}</h2>
-          <button onclick="goHome()" style="background:none; border:1px solid var(--border); color:var(--text); padding:4px 10px; border-radius:6px; cursor:pointer;">✕ Close</button>
-        </div>
-        ${chLogos[0] ? `<div class="logo-box"><img src="${chLogos[0].url}" alt="${ch.name}"></div>` : ""}
-        <table>
-          <tr><td class="lbl">id</td><td class="val">${ch.id}</td></tr>
-          <tr><td class="lbl">name</td><td class="val">${ch.name}</td></tr>
-          <tr><td class="lbl">network</td><td class="val">${ch.network || "-"}</td></tr>
-          <tr><td class="lbl">owners</td><td class="val">${(ch.owners || []).join(", ") || "-"}</td></tr>
-          <tr><td class="lbl">country</td><td class="val">${DB.countries[ch.country] || ch.country}</td></tr>
-          <tr><td class="lbl">categories</td><td class="val">${(ch.categories || []).join(", ") || "-"}</td></tr>
-          <tr><td class="lbl">launched</td><td class="val">${ch.launched || "-"}</td></tr>
-          <tr><td class="lbl">website</td><td class="val">${ch.website ? `<a href="${ch.website}" target="_blank">${ch.website}</a>` : "-"}</td></tr>
-        </table>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-bottom:10px;">Feeds (${chFeeds.length})</h3>
-        ${chFeeds.map((f, i) => `
-          <div class="country-card ${i === 0 ? 'open' : ''}">
-            <div class="country-header" style="padding:12px;" onclick="this.parentElement.classList.toggle('open')">
-              <span>⌄ ${f.name}</span>
-              <span style="color:var(--muted); font-size:14px;">${f.format || ""}</span>
-            </div>
-            <div class="country-channels" style="padding:10px;">
-              <table>
-                <tr><td class="lbl">id</td><td class="val">${f.id}</td></tr>
-                <tr><td class="lbl">is_main</td><td class="val">${f.is_main}</td></tr>
-                <tr><td class="lbl">broadcast_area</td><td class="val">${(f.broadcast_area || []).join(", ")}</td></tr>
-                <tr><td class="lbl">timezones</td><td class="val">${(f.timezones || []).join(", ")}</td></tr>
-                <tr><td class="lbl">languages</td><td class="val">${(f.languages || []).join(", ")}</td></tr>
-              </table>
-            </div>
-          </div>
-        `).join("")}
-      </div>
-
-      ${chLogos.length ? `
-      <div class="card">
-        <h3 style="margin-bottom:10px;">Logos (${chLogos.length})</h3>
-        <table>
-          ${chLogos.map(l => `<tr><td class="lbl">${l.width || '?'}x${l.height || '?'} (${l.format || 'PNG'})</td><td class="val"><a href="${l.url}" target="_blank">${l.url}</a></td></tr>`).join("")}
-        </table>
-      </div>` : ""}
-    `;
-  }
-
-  window.onpopstate = () => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("id")) showChannel(params.get("id"));
-    else renderHome();
-  };
-
-  init();
+const MY_API = "https://settop-box.github.io/database/api";
+const IPTV_API = "https://iptv-org.github.io/api";
+let DB={channels:[],feeds:[],logos:[],countries:{}};
+let searchQuery="is_closed:false";
+function codeToFlag(code){if(!code||code.length!==2)return"🏳️";return code.toUpperCase().replace(/./g,c=>String.fromCodePoint(127397+c.charCodeAt()));}
+async function init(){
+try{
+const [c,f,l,countriesList]=await Promise.all([
+fetch(MY_API+"/channels.json").then(r=>r.json()),
+fetch(MY_API+"/feeds.json").then(r=>r.json()).catch(()=>[]),
+fetch(MY_API+"/logos.json").then(r=>r.json()).catch(()=>[]),
+fetch(IPTV_API+"/countries.json").then(r=>r.json()).catch(()=>[])
+]);
+countriesList.forEach(i=>DB.countries[i.code]=i.name);
+DB.channels=c;DB.feeds=f;DB.logos=l;
+const p=new URLSearchParams(location.search);
+if(p.get("id"))showChannel(p.get("id"));else renderHome();
+}catch(e){document.getElementById("app").innerHTML='<div class="card">Error loading API data.<br><br>Check karo ye link khulta hai kya:<br><a href="'+MY_API+'/channels.json">'+MY_API+'/channels.json</a></div>';}
+}
+function goHome(){history.pushState({},"",location.pathname);renderHome();}
+function filterChannels(q){
+q=q.trim().toLowerCase();
+return DB.channels.filter(ch=>{
+if(!q||q==="is_closed:false")return !ch.closed;
+if(q.startsWith("country:"))return (ch.country||"").toLowerCase()===q.split(":")[1];
+return (ch.name||"").toLowerCase().includes(q)||(ch.id||"").toLowerCase().includes(q);
+});}
+function renderHome(){
+const matched=filterChannels(searchQuery);
+const grouped={};
+matched.forEach(ch=>{const code=ch.country||"INT";if(!grouped[code])grouped[code]=[];grouped[code].push(ch);});
+const codes=Object.keys(grouped).sort();
+document.getElementById("app").innerHTML=`
+<div class="search-wrap"><input value="${searchQuery}" oninput="onSearch(this.value)" placeholder="Search channels..."></div>
+<div class="stats-bar"><span>Found ${matched.length} channel(s)</span><span>Search syntax</span></div>
+${codes.map(code=>`
+<div class="country-card ${codes.length===1?'open':''}">
+<div class="country-header" onclick="this.parentElement.classList.toggle('open')"><span>${codeToFlag(code)} ${DB.countries[code]||code}</span><span>⌄</span></div>
+<div class="country-channels">
+${grouped[code].map(ch=>`<div class="ch-row" onclick="openChannel('${ch.id}')"><div><strong>${ch.name}</strong><div style="font-size:12px;color:var(--muted)">${ch.id}</div></div><span>›</span></div>`).join("")}
+</div></div>`).join("")}`;
+}
+function onSearch(v){searchQuery=v;renderHome();const i=document.querySelector("input");i.focus();i.setSelectionRange(v.length,v.length);}
+function openChannel(id){history.pushState({},"","?id="+id);showChannel(id);}
+function showChannel(id){
+const ch=DB.channels.find(c=>c.id===id);if(!ch)return renderHome();
+const feeds=DB.feeds.filter(f=>f.channel===id);
+const logos=DB.logos.filter(l=>l.channel===id);
+document.getElementById("app").innerHTML=`
+<div class="card"><h2>${ch.name}</h2>
+${logos[0]?`<div class="logo-box"><img src="${logos[0].url}"></div>`:""}
+<table>
+<tr><td class="lbl">id</td><td class="val">${ch.id}</td></tr>
+<tr><td class="lbl">name</td><td class="val">${ch.name}</td></tr>
+<tr><td class="lbl">network</td><td class="val">${ch.network||"-"}</td></tr>
+<tr><td class="lbl">owners</td><td class="val">${(ch.owners||[]).join(", ")||"-"}</td></tr>
+<tr><td class="lbl">country</td><td class="val">${DB.countries[ch.country]||ch.country}</td></tr>
+<tr><td class="lbl">categories</td><td class="val">${(ch.categories||[]).join(", ")||"-"}</td></tr>
+<tr><td class="lbl">launched</td><td class="val">${ch.launched||"-"}</td></tr>
+<tr><td class="lbl">website</td><td class="val">${ch.website?`<a href="${ch.website}">${ch.website}</a>`:"-"}</td></tr>
+</table></div>
+<div class="card"><h3>Feeds (${feeds.length})</h3>
+${feeds.map((f,i)=>`<div class="country-card ${i===0?'open':''}"><div class="country-header" onclick="this.parentElement.classList.toggle('open')"><span>⌄ ${f.name}</span><span>${f.format||""}</span></div><div class="country-channels" style="padding:10px"><table>
+<tr><td class="lbl">id</td><td class="val">${f.id}</td></tr>
+<tr><td class="lbl">is_main</td><td class="val">${f.is_main}</td></tr>
+<tr><td class="lbl">broadcast_area</td><td class="val">${(f.broadcast_area||[]).join(", ")}</td></tr>
+<tr><td class="lbl">timezones</td><td class="val">${(f.timezones||[]).join(", ")}</td></tr>
+<tr><td class="lbl">languages</td><td class="val">${(f.languages||[]).join(", ")}</td></tr>
+</table></div></div>`).join("")}
+</div>`;
+}
+window.onpopstate=()=>{const p=new URLSearchParams(location.search);if(p.get("id"))showChannel(p.get("id"));else renderHome();};
+init();
 </script>
 </body>
 </html>
